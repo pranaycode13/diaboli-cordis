@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Diaboli Cordis Universe</title>
+
+<style>
+body{
+    background:#0d0d0d;
+    color:white;
+    font-family:Arial, sans-serif;
+    margin:0;
+}
+
+header{
+    background:#7a0000;
+    text-align:center;
+    padding:25px;
+}
+
+section{
+    padding:20px;
+    margin:20px;
+    background:#181818;
+    border-radius:10px;
+}
+
+h2{
+    color:#ff4444;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:15px;
+    font-weight:bold;
+    color:#ffd700;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DIABOLI CORDIS UNIVERSE</h1>
+<p>Origin • Diaboli Cordis • Heart of the Devil</p>
+</header>
+
+<section>
+<h2>📜 Timeline</h2>
+
+<ul>
+<li>2020 - Death Club Created</li>
+<li>2020 - Marcus wins first tournament</li>
+<li>2025 - Diaboli Cordis begins</li>
+<li>2025 - Oscar defeats Guard1</li>
+<li>2025 - Vixit wins</li>
+<li>2030 - Heart of the Devil begins</li>
+<li>2030 - Kevin revealed as Devilhearted</li>
+<li>2030 - End of Diaboli Cordis Universe</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>⚔ Character Arena</h2>
+
+<select id="fighter1">
+<option>Vixit</option>
+<option>Kevin</option>
+<option>Oscar</option>
+<option>Kairo</option>
+<option>Marie</option>
+<option>Marcus</option>
+</select>
+
+<select id="fighter2">
+<option>Kevin</option>
+<option>Vixit</option>
+<option>Oscar</option>
+<option>Kairo</option>
+<option>Marie</option>
+<option>Marcus</option>
+</select>
+
+<button onclick="battle()">Fight!</button>
+
+<div class="result" id="battleResult"></div>
+
+</section>
+
+<section>
+
+<h2>🕵 Investigation Board</h2>
+
+<p>Can you solve the mysteries?</p>
+
+<ul>
+<li>Who is Devilhearted?</li>
+<li>Who poisoned Brian?</li>
+<li>Who was the Mysterious Person?</li>
+<li>Why did Marcus help Vixit?</li>
+</ul>
+
+<button onclick="showAnswers()">Reveal Answers</button>
+
+<div class="result" id="answers"></div>
+
+</section>
+
+<section>
+
+<h2>🎭 Devilhearted Recruitment Test</h2>
+
+<p>Choose your answer:</p>
+
+<p>Save your friend or win $100,000?</p>
+
+<button onclick="test('friend')">Save Friend</button>
+<button onclick="test('money')">$100,000</button>
+
+<div class="result" id="testResult"></div>
+
+</section>
+
+<script>
+
+function battle(){
+
+let chars = [
+"Vixit",
+"Kevin",
+"Oscar",
+"Kairo",
+"Marie",
+"Marcus"
+];
+
+let winner =
+chars[Math.floor(Math.random()*chars.length)];
+
+document.getElementById("battleResult").innerHTML =
+"Winner: " + winner;
+
+}
+
+function showAnswers(){
+
+document.getElementById("answers").innerHTML =
+`
+Devilhearted = Kevin Divino<br>
+Brian's Poisoner = Kevin Divino<br>
+Mysterious Person = Marcus Fletcher<br>
+Marcus helped Vixit because Kevin ordered him to ensure Vixit's victory
+`;
+
+}
+
+function test(choice){
+
+let result="";
+
+if(choice==="friend"){
+result="RESULT: VIXIT";
+}
+else{
+result="RESULT: DEVILHEARTED";
+}
+
+document.getElementById("testResult").innerHTML=result;
+
+}
+
+</script>
+
+</body>
+</html>
