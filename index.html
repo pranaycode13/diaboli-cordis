@@ -176,18 +176,19 @@ You Are Devilhearted
 
 <h2>🕵 Investigation Board</h2>
 
-<p>Can you solve the mysteries?</p>
+<p>Can you solve the mystery?</p>
 
-<ul>
-<li>Who is Devilhearted?</li>
-<li>Who poisoned Brian?</li>
-<li>Who was the Mysterious Person?</li>
-<li>Why did Marcus help Vixit?</li>
-</ul>
+<button onclick="generateMystery()">
+Generate Mystery
+</button>
 
-<button onclick="showAnswers()">Reveal Answers</button>
+<button onclick="revealMystery()">
+Reveal Answer
+</button>
 
-<div class="result" id="answers"></div>
+<div class="result" id="mysteryQuestion"></div>
+
+<div class="result" id="mysteryAnswer"></div>
 
 </section>
 
@@ -208,6 +209,84 @@ You Are Devilhearted
 
 <script>
 
+let currentMystery = null;
+
+const mysteries = [
+
+{
+question: "Who is Devilhearted?",
+answer: "Kevin Divino"
+},
+
+{
+question: "Who poisoned Brian?",
+answer: "Kevin Divino"
+},
+
+{
+question: "Who was the Mysterious Person?",
+answer: "Marcus Fletcher"
+},
+
+{
+question: "Who killed Megan Fletcher?",
+answer: "Matthew Fletcher"
+},
+
+{
+question: "Who won the 2020 tournament?",
+answer: "Marcus Fletcher"
+},
+
+{
+question: "Who killed Guard1?",
+answer: "Oscar Noir"
+},
+
+{
+question: "Who ordered Marcus to help Vixit?",
+answer: "Kevin Divino"
+},
+
+{
+question: "Who was Guard-A in HOTD?",
+answer: "Marcus Fletcher"
+},
+
+{
+question: "What was Kevin's secret identity?",
+answer: "Devilhearted"
+},
+
+{
+question: "Who was Vixit's best friend?",
+answer: "Kevin Divino"
+}
+
+];
+
+function generateMystery(){
+
+currentMystery =
+mysteries[Math.floor(Math.random()*mysteries.length)];
+
+document.getElementById("mysteryQuestion").innerHTML =
+"QUESTION:<br><br>" + currentMystery.question;
+
+document.getElementById("mysteryAnswer").innerHTML = "";
+
+}
+
+function revealMystery(){
+
+if(currentMystery){
+
+document.getElementById("mysteryAnswer").innerHTML =
+"ANSWER:<br><br>" + currentMystery.answer;
+
+}
+
+}
 function battle(){
 
 let stats = {
