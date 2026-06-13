@@ -68,6 +68,8 @@ button{
 
 <section>
 
+<section>
+
 <h2>⚔ Character Arena</h2>
 
 <select id="fighter1">
@@ -75,6 +77,7 @@ button{
 <option>Kevin</option>
 <option>Oscar</option>
 <option>Kairo</option>
+<option>Frank</option>
 <option>Marie</option>
 <option>Marcus</option>
 </select>
@@ -84,6 +87,7 @@ button{
 <option>Vixit</option>
 <option>Oscar</option>
 <option>Kairo</option>
+<option>Frank</option>
 <option>Marie</option>
 <option>Marcus</option>
 </select>
@@ -91,6 +95,80 @@ button{
 <button onclick="battle()">Fight!</button>
 
 <div class="result" id="battleResult"></div>
+
+</section>
+
+<section>
+
+<h2>📩 Devilhearted Invitation</h2>
+
+<div style="background:black;border:2px solid crimson;padding:20px;">
+
+<h3>Dear Participant,</h3>
+
+<p>
+You have been selected for the next Devilhearted Tournament.
+</p>
+
+<p>
+Location: 42nd Street<br>
+Time: 12:24 AM
+</p>
+
+<p>
+Winner receives a handsome cash prize.
+</p>
+
+<p>
+Best Of Luck,<br>
+DEVILHEARTED
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>🎲 Devilhearted Task Generator</h2>
+
+<button onclick="generateTask()">
+Generate Task
+</button>
+
+<div class="result" id="task"></div>
+
+</section>
+
+<section>
+
+<h2>🎭 Diaboli Cordis Simulator</h2>
+
+<button onclick="dcStoryMode()">
+Story Mode
+</button>
+
+<button onclick="dcDevilheartedMode()">
+You Are Devilhearted
+</button>
+
+<div class="result" id="dcResult"></div>
+
+</section>
+
+<section>
+
+<h2>❤️ Heart Of The Devil Simulator</h2>
+
+<button onclick="hotdStoryMode()">
+Story Mode
+</button>
+
+<button onclick="hotdDevilheartedMode()">
+You Are Devilhearted
+</button>
+
+<div class="result" id="hotdResult"></div>
 
 </section>
 
@@ -128,24 +206,37 @@ button{
 
 </section>
 
-<script>
-
 function battle(){
 
-let chars = [
-"Vixit",
-"Kevin",
-"Oscar",
-"Kairo",
-"Marie",
-"Marcus"
-];
+let stats = {
+    Vixit:82,
+    Kevin:98,
+    Oscar:90,
+    Kairo:93,
+    Frank:84,
+    Marie:75,
+    Marcus:78
+};
 
-let winner =
-chars[Math.floor(Math.random()*chars.length)];
+let p1 = document.getElementById("fighter1").value;
+let p2 = document.getElementById("fighter2").value;
+
+let score1 = stats[p1] + Math.floor(Math.random()*20);
+let score2 = stats[p2] + Math.floor(Math.random()*20);
+
+let winner;
+
+if(score1 > score2){
+winner = p1;
+}
+else{
+winner = p2;
+}
 
 document.getElementById("battleResult").innerHTML =
-"Winner: " + winner;
+winner + " wins!<br>" +
+p1 + ": " + score1 + "<br>" +
+p2 + ": " + score2;
 
 }
 
@@ -176,7 +267,182 @@ document.getElementById("testResult").innerHTML=result;
 
 }
 
-</script>
+function generateTask(){
+
+let tasks = [
+
+"Kill a person",
+"Poison another participant",
+"Rob a bank",
+"Steal 10 ice creams",
+"Burn evidence",
+"Destroy important documents",
+"Get an innocent person arrested",
+"Kidnap a witness",
+"Steal confidential information",
+"Hide a dead body"
+
+];
+
+let task =
+tasks[Math.floor(Math.random()*tasks.length)];
+
+document.getElementById("task").innerHTML =
+"Today's Task:<br><br>" + task;
+
+}
+
+function dcStoryMode(){
+
+let story = `
+DAY 1<br>
+Ethan attempts escape.<br>
+Ethan eliminated.<br><br>
+
+DAY 2<br>
+Brian poisoned.<br><br>
+
+DAY 3<br>
+Lucas self-eliminates.<br><br>
+
+DAY 4<br>
+Henry dies.<br><br>
+
+DAY 5<br>
+James commits suicide.<br><br>
+
+DAY 6<br>
+Oscar exposes Kevin.<br><br>
+
+DAY 7<br>
+Rule 16 activated.<br>
+Mason eliminated.<br><br>
+
+DAY 8<br>
+Caleb eliminated.<br><br>
+
+DAY 9<br>
+Brian eliminated.<br><br>
+
+DAY 10<br>
+Frank eliminated.<br><br>
+
+DAY 11<br>
+Oscar kills Guard1.<br><br>
+
+FINAL<br>
+Kevin sacrifices himself.<br><br>
+
+WINNER:<br>
+VIXIT TRACTATA
+`;
+
+document.getElementById("dcResult").innerHTML =
+story;
+
+}
+
+function dcDevilheartedMode(){
+
+let endings = [
+
+"Kevin Wins",
+"Vixit Wins",
+"Oscar Revolution Ending",
+"Brian Wins",
+"Everyone Dies",
+"Rule 16 Chaos Ending"
+
+];
+
+let ending =
+endings[Math.floor(Math.random()*endings.length)];
+
+document.getElementById("dcResult").innerHTML =
+`
+YOU ARE DEVILHEARTED<br><br>
+
+You assigned tasks.<br>
+You manipulated participants.<br>
+You activated Rule 16.<br>
+You controlled the tournament.<br><br>
+
+ENDING:<br>
+${ending}
+`;
+
+}
+
+function hotdStoryMode(){
+
+let story = `
+DAY 1<br>
+Caden eliminated.<br><br>
+
+DAY 2<br>
+Bryan eliminated.<br><br>
+
+DAY 3<br>
+Felix eliminated.<br><br>
+
+DAY 4<br>
+Ollie eliminated.<br><br>
+
+DAY 5<br>
+Kairo attacks Guard-B.<br><br>
+
+DAY 6<br>
+Damon disappears.<br><br>
+
+DAY 7<br>
+Marie discovers the truth.<br><br>
+
+DAY 8<br>
+Marcus revealed as Guard-A.<br><br>
+
+FINAL<br>
+Kevin revealed as Devilhearted.<br>
+Vixit dies.<br><br>
+
+END OF HEART OF THE DEVIL
+`;
+
+document.getElementById("hotdResult").innerHTML =
+story;
+
+}
+
+function hotdDevilheartedMode(){
+
+let endings = [
+
+"Kevin Wins",
+"Marie Wins",
+"Kairo Wins",
+"Vixit Joins Devilhearted",
+"Everyone Dies",
+"Devilhearted Exposed"
+
+];
+
+let ending =
+endings[Math.floor(Math.random()*endings.length)];
+
+document.getElementById("hotdResult").innerHTML =
+`
+YOU ARE DEVILHEARTED<br><br>
+
+You selected participants.<br>
+You controlled Guard-A.<br>
+You controlled Guard-B.<br>
+You assigned tasks.<br>
+You hid your identity.<br><br>
+
+ENDING:<br>
+${ending}
+`;
+
+}
 
 </body>
 </html>
